@@ -82,9 +82,7 @@ const LoginPage: React.FC = () => {
       <div className="w-full max-w-md animate-scale-in relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl gradient-admin mb-4">
-            <GraduationCap className="w-8 h-8 text-admin-foreground" />
-          </div>
+          <img src={schoolLogo} alt="Logo Sekolah" width={80} height={80} className="mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-foreground">Sistem Absensi Sekolah</h1>
           <p className="text-muted-foreground mt-1">Masuk untuk melanjutkan</p>
         </div>
