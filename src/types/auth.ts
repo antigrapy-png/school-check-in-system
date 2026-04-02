@@ -5,7 +5,7 @@ export type AppRole = 'admin' | 'guru' | 'siswa';
 export interface UserProfile {
   id: string;
   full_name: string;
-  role: AppRole;
+  role?: AppRole;
   avatar_url?: string;
   nip?: string; // Untuk guru
   nis?: string; // Untuk siswa
