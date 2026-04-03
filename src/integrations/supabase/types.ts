@@ -14,6 +14,452 @@ export type Database = {
   }
   public: {
     Tables: {
+      absensi_harian: {
+        Row: {
+          catatan: string | null
+          created_at: string | null
+          device_info: Json | null
+          id: string
+          ip_address: string | null
+          kelas_id: string
+          latitude: number | null
+          longitude: number | null
+          qr_session_id: string | null
+          siswa_id: string
+          status: string
+          tahun_ajaran_id: string
+          tanggal: string
+          updated_at: string | null
+        }
+        Insert: {
+          catatan?: string | null
+          created_at?: string | null
+          device_info?: Json | null
+          id?: string
+          ip_address?: string | null
+          kelas_id: string
+          latitude?: number | null
+          longitude?: number | null
+          qr_session_id?: string | null
+          siswa_id: string
+          status: string
+          tahun_ajaran_id: string
+          tanggal?: string
+          updated_at?: string | null
+        }
+        Update: {
+          catatan?: string | null
+          created_at?: string | null
+          device_info?: Json | null
+          id?: string
+          ip_address?: string | null
+          kelas_id?: string
+          latitude?: number | null
+          longitude?: number | null
+          qr_session_id?: string | null
+          siswa_id?: string
+          status?: string
+          tahun_ajaran_id?: string
+          tanggal?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "absensi_harian_kelas_id_fkey"
+            columns: ["kelas_id"]
+            isOneToOne: false
+            referencedRelation: "kelas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "absensi_harian_qr_session_id_fkey"
+            columns: ["qr_session_id"]
+            isOneToOne: false
+            referencedRelation: "qr_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "absensi_harian_tahun_ajaran_id_fkey"
+            columns: ["tahun_ajaran_id"]
+            isOneToOne: false
+            referencedRelation: "tahun_ajaran"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      absensi_mapel: {
+        Row: {
+          created_at: string | null
+          device_info: Json | null
+          id: string
+          ip_address: string | null
+          jadwal_id: string
+          latitude: number | null
+          longitude: number | null
+          qr_session_id: string | null
+          siswa_id: string
+          status: string
+          tahun_ajaran_id: string
+          tanggal: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          device_info?: Json | null
+          id?: string
+          ip_address?: string | null
+          jadwal_id: string
+          latitude?: number | null
+          longitude?: number | null
+          qr_session_id?: string | null
+          siswa_id: string
+          status: string
+          tahun_ajaran_id: string
+          tanggal?: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          device_info?: Json | null
+          id?: string
+          ip_address?: string | null
+          jadwal_id?: string
+          latitude?: number | null
+          longitude?: number | null
+          qr_session_id?: string | null
+          siswa_id?: string
+          status?: string
+          tahun_ajaran_id?: string
+          tanggal?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "absensi_mapel_jadwal_id_fkey"
+            columns: ["jadwal_id"]
+            isOneToOne: false
+            referencedRelation: "jadwal"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "absensi_mapel_qr_session_id_fkey"
+            columns: ["qr_session_id"]
+            isOneToOne: false
+            referencedRelation: "qr_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "absensi_mapel_tahun_ajaran_id_fkey"
+            columns: ["tahun_ajaran_id"]
+            isOneToOne: false
+            referencedRelation: "tahun_ajaran"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      activity_logs: {
+        Row: {
+          action: string
+          created_at: string | null
+          details: Json | null
+          entity_id: string | null
+          entity_type: string | null
+          id: string
+          ip_address: string | null
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string | null
+          details?: Json | null
+          entity_id?: string | null
+          entity_type?: string | null
+          id?: string
+          ip_address?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string | null
+          details?: Json | null
+          entity_id?: string | null
+          entity_type?: string | null
+          id?: string
+          ip_address?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      izin: {
+        Row: {
+          alasan: string
+          approved_at: string | null
+          approved_by: string | null
+          catatan_approval: string | null
+          created_at: string | null
+          file_url: string | null
+          id: string
+          kelas_id: string
+          siswa_id: string
+          status: string
+          tahun_ajaran_id: string
+          tanggal_mulai: string
+          tanggal_selesai: string
+          tipe: string
+          updated_at: string | null
+        }
+        Insert: {
+          alasan: string
+          approved_at?: string | null
+          approved_by?: string | null
+          catatan_approval?: string | null
+          created_at?: string | null
+          file_url?: string | null
+          id?: string
+          kelas_id: string
+          siswa_id: string
+          status?: string
+          tahun_ajaran_id: string
+          tanggal_mulai: string
+          tanggal_selesai: string
+          tipe: string
+          updated_at?: string | null
+        }
+        Update: {
+          alasan?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          catatan_approval?: string | null
+          created_at?: string | null
+          file_url?: string | null
+          id?: string
+          kelas_id?: string
+          siswa_id?: string
+          status?: string
+          tahun_ajaran_id?: string
+          tanggal_mulai?: string
+          tanggal_selesai?: string
+          tipe?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "izin_kelas_id_fkey"
+            columns: ["kelas_id"]
+            isOneToOne: false
+            referencedRelation: "kelas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "izin_tahun_ajaran_id_fkey"
+            columns: ["tahun_ajaran_id"]
+            isOneToOne: false
+            referencedRelation: "tahun_ajaran"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jadwal: {
+        Row: {
+          created_at: string | null
+          deleted_at: string | null
+          guru_id: string
+          hari: number
+          id: string
+          jam_ke: number
+          jam_mulai: string
+          jam_selesai: string
+          kelas_id: string
+          mapel_id: string
+          minggu_tipe: string | null
+          semester_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          deleted_at?: string | null
+          guru_id: string
+          hari: number
+          id?: string
+          jam_ke: number
+          jam_mulai: string
+          jam_selesai: string
+          kelas_id: string
+          mapel_id: string
+          minggu_tipe?: string | null
+          semester_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          deleted_at?: string | null
+          guru_id?: string
+          hari?: number
+          id?: string
+          jam_ke?: number
+          jam_mulai?: string
+          jam_selesai?: string
+          kelas_id?: string
+          mapel_id?: string
+          minggu_tipe?: string | null
+          semester_id?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jadwal_kelas_id_fkey"
+            columns: ["kelas_id"]
+            isOneToOne: false
+            referencedRelation: "kelas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "jadwal_mapel_id_fkey"
+            columns: ["mapel_id"]
+            isOneToOne: false
+            referencedRelation: "mapel"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "jadwal_semester_id_fkey"
+            columns: ["semester_id"]
+            isOneToOne: false
+            referencedRelation: "semester"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jurusan: {
+        Row: {
+          created_at: string | null
+          deleted_at: string | null
+          deskripsi: string | null
+          id: string
+          kode: string
+          nama: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          deleted_at?: string | null
+          deskripsi?: string | null
+          id?: string
+          kode: string
+          nama: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          deleted_at?: string | null
+          deskripsi?: string | null
+          id?: string
+          kode?: string
+          nama?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      kelas: {
+        Row: {
+          created_at: string | null
+          deleted_at: string | null
+          id: string
+          jurusan_id: string
+          ketua_kelas_id: string | null
+          nama: string
+          nomor_kelas: number
+          tahun_ajaran_id: string
+          tingkat: number
+          updated_at: string | null
+          wali_kelas_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: string
+          jurusan_id: string
+          ketua_kelas_id?: string | null
+          nama: string
+          nomor_kelas?: number
+          tahun_ajaran_id: string
+          tingkat: number
+          updated_at?: string | null
+          wali_kelas_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: string
+          jurusan_id?: string
+          ketua_kelas_id?: string | null
+          nama?: string
+          nomor_kelas?: number
+          tahun_ajaran_id?: string
+          tingkat?: number
+          updated_at?: string | null
+          wali_kelas_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "kelas_jurusan_id_fkey"
+            columns: ["jurusan_id"]
+            isOneToOne: false
+            referencedRelation: "jurusan"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "kelas_tahun_ajaran_id_fkey"
+            columns: ["tahun_ajaran_id"]
+            isOneToOne: false
+            referencedRelation: "tahun_ajaran"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mapel: {
+        Row: {
+          created_at: string | null
+          deleted_at: string | null
+          id: string
+          is_piket: boolean | null
+          jam_per_minggu: number | null
+          jurusan_id: string | null
+          kode: string
+          nama: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: string
+          is_piket?: boolean | null
+          jam_per_minggu?: number | null
+          jurusan_id?: string | null
+          kode: string
+          nama: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: string
+          is_piket?: boolean | null
+          jam_per_minggu?: number | null
+          jurusan_id?: string | null
+          kode?: string
+          nama?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mapel_jurusan_id_fkey"
+            columns: ["jurusan_id"]
+            isOneToOne: false
+            referencedRelation: "jurusan"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       permissions: {
         Row: {
           id: string
@@ -41,6 +487,7 @@ export type Database = {
           id: string
           is_ketua_kelas: boolean | null
           is_wali_kelas: boolean | null
+          jurusan_id: string | null
           kelas_id: string | null
           nip: string | null
           nis: string | null
@@ -54,6 +501,7 @@ export type Database = {
           id: string
           is_ketua_kelas?: boolean | null
           is_wali_kelas?: boolean | null
+          jurusan_id?: string | null
           kelas_id?: string | null
           nip?: string | null
           nis?: string | null
@@ -67,10 +515,170 @@ export type Database = {
           id?: string
           is_ketua_kelas?: boolean | null
           is_wali_kelas?: boolean | null
+          jurusan_id?: string | null
           kelas_id?: string | null
           nip?: string | null
           nis?: string | null
           updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_jurusan_id_fkey"
+            columns: ["jurusan_id"]
+            isOneToOne: false
+            referencedRelation: "jurusan"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      qr_sessions: {
+        Row: {
+          created_at: string | null
+          expired_at: string
+          guru_id: string
+          id: string
+          is_active: boolean | null
+          jadwal_id: string | null
+          kelas_id: string
+          mapel_id: string | null
+          tahun_ajaran_id: string
+          tanggal: string
+          tipe: string
+          token: string
+        }
+        Insert: {
+          created_at?: string | null
+          expired_at: string
+          guru_id: string
+          id?: string
+          is_active?: boolean | null
+          jadwal_id?: string | null
+          kelas_id: string
+          mapel_id?: string | null
+          tahun_ajaran_id: string
+          tanggal?: string
+          tipe: string
+          token: string
+        }
+        Update: {
+          created_at?: string | null
+          expired_at?: string
+          guru_id?: string
+          id?: string
+          is_active?: boolean | null
+          jadwal_id?: string | null
+          kelas_id?: string
+          mapel_id?: string | null
+          tahun_ajaran_id?: string
+          tanggal?: string
+          tipe?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qr_sessions_jadwal_id_fkey"
+            columns: ["jadwal_id"]
+            isOneToOne: false
+            referencedRelation: "jadwal"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "qr_sessions_kelas_id_fkey"
+            columns: ["kelas_id"]
+            isOneToOne: false
+            referencedRelation: "kelas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "qr_sessions_mapel_id_fkey"
+            columns: ["mapel_id"]
+            isOneToOne: false
+            referencedRelation: "mapel"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "qr_sessions_tahun_ajaran_id_fkey"
+            columns: ["tahun_ajaran_id"]
+            isOneToOne: false
+            referencedRelation: "tahun_ajaran"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      semester: {
+        Row: {
+          created_at: string | null
+          deleted_at: string | null
+          id: string
+          is_active: boolean | null
+          tahun_ajaran_id: string
+          tanggal_mulai: string
+          tanggal_selesai: string
+          tipe: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          tahun_ajaran_id: string
+          tanggal_mulai: string
+          tanggal_selesai: string
+          tipe: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          tahun_ajaran_id?: string
+          tanggal_mulai?: string
+          tanggal_selesai?: string
+          tipe?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "semester_tahun_ajaran_id_fkey"
+            columns: ["tahun_ajaran_id"]
+            isOneToOne: false
+            referencedRelation: "tahun_ajaran"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tahun_ajaran: {
+        Row: {
+          created_at: string | null
+          deleted_at: string | null
+          id: string
+          is_active: boolean | null
+          nama: string
+          tanggal_mulai: string
+          tanggal_selesai: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          nama: string
+          tanggal_mulai: string
+          tanggal_selesai: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          nama?: string
+          tanggal_mulai?: string
+          tanggal_selesai?: string
+          updated_at?: string | null
         }
         Relationships: []
       }
