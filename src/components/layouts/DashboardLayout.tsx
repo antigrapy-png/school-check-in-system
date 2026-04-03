@@ -12,12 +12,13 @@ import type { AppRole } from '@/types/auth';
 const menuConfig: Record<AppRole, { label: string; icon: React.ReactNode; path: string }[]> = {
   admin: [
     { label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" />, path: '/dashboard' },
-    { label: 'Guru', icon: <Users className="w-5 h-5" />, path: '/dashboard/guru' },
-    { label: 'Siswa', icon: <GraduationCap className="w-5 h-5" />, path: '/dashboard/siswa' },
+    { label: 'Tahun Ajaran', icon: <Calendar className="w-5 h-5" />, path: '/dashboard/tahun-ajaran' },
+    { label: 'Jurusan', icon: <Shield className="w-5 h-5" />, path: '/dashboard/jurusan' },
     { label: 'Kelas', icon: <BookOpen className="w-5 h-5" />, path: '/dashboard/kelas' },
     { label: 'Mata Pelajaran', icon: <BookOpen className="w-5 h-5" />, path: '/dashboard/mapel' },
     { label: 'Jadwal', icon: <Calendar className="w-5 h-5" />, path: '/dashboard/jadwal' },
     { label: 'Absensi', icon: <ClipboardList className="w-5 h-5" />, path: '/dashboard/absensi' },
+    { label: 'Perizinan', icon: <FileText className="w-5 h-5" />, path: '/dashboard/perizinan' },
     { label: 'Laporan', icon: <FileText className="w-5 h-5" />, path: '/dashboard/laporan' },
     { label: 'Pengaturan', icon: <Settings className="w-5 h-5" />, path: '/dashboard/pengaturan' },
   ],
