@@ -17,6 +17,8 @@ import PerizinanPage from "@/pages/PerizinanPage";
 import LaporanPage from "@/pages/LaporanPage";
 import ScanAbsensiPage from "@/pages/ScanAbsensiPage";
 import TahunAjaranPage from "@/pages/TahunAjaranPage";
+import GuruPage from "@/pages/GuruPage";
+import SiswaPage from "@/pages/SiswaPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,7 +34,6 @@ const App = () => (
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<LoginPage />} />
 
-            {/* Dashboard routes - dilindungi autentikasi */}
             <Route
               path="/dashboard/*"
               element={
@@ -45,6 +46,8 @@ const App = () => (
                       <Route path="kelas" element={<KelasPage />} />
                       <Route path="mapel" element={<MapelPage />} />
                       <Route path="tahun-ajaran" element={<TahunAjaranPage />} />
+                      <Route path="guru" element={<GuruPage />} />
+                      <Route path="siswa" element={<SiswaPage />} />
                       {/* Jadwal */}
                       <Route path="jadwal" element={<JadwalPage />} />
                       <Route path="jadwal-saya" element={<JadwalPage />} />
