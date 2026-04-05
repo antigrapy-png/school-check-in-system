@@ -4,10 +4,34 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { QrCode, CheckCircle, XCircle, MapPin } from 'lucide-react';
+import { QrCode, CheckCircle, XCircle, MapPin, Smartphone } from 'lucide-react';
 import { toast } from 'sonner';
 
-// Halaman scan QR untuk siswa
+// Generate device fingerprint
+const getDeviceFingerprint = () => {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  ctx?.fillText('fp', 0, 0);
+  const parts = [
+    navigator.userAgent,
+    screen.width + 'x' + screen.height,
+    screen.colorDepth,
+    navigator.language,
+    navigator.platform,
+    new Date().getTimezoneOffset(),
+    canvas.toDataURL(),
+  ];
+  // Simple hash
+  let hash = 0;
+  const str = parts.join('|');
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash |= 0;
+  }
+  return 'fp_' + Math.abs(hash).toString(36);
+};
+
 const ScanAbsensiPage: React.FC = () => {
   const { user } = useAuth();
   const [token, setToken] = useState('');
@@ -21,11 +45,10 @@ const ScanAbsensiPage: React.FC = () => {
     setResult(null);
 
     try {
-      // Parse QR data
       let qrPayload: any;
-      try { qrPayload = JSON.parse(token); } catch { qrPayload = { token: token }; }
+      try { qrPayload = JSON.parse(token); } catch { qrPayload = { token }; }
 
-      // Validasi QR session
+      // Validate QR session
       const { data: session, error: sessionErr } = await supabase
         .from('qr_sessions')
         .select('*')
@@ -36,25 +59,44 @@ const ScanAbsensiPage: React.FC = () => {
       if (sessionErr || !session) { setResult('error'); setMessage('QR Code tidak valid atau sudah tidak aktif'); return; }
       if (new Date(session.expired_at) < new Date()) { setResult('error'); setMessage('QR Code sudah expired'); return; }
 
-      // Ambil lokasi
+      // Get GPS
       let latitude: number | undefined, longitude: number | undefined;
       try {
-        const pos = await new Promise<GeolocationPosition>((resolve, reject) => 
+        const pos = await new Promise<GeolocationPosition>((resolve, reject) =>
           navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000 })
         );
         latitude = pos.coords.latitude;
         longitude = pos.coords.longitude;
-      } catch { /* Lokasi opsional */ }
+      } catch { /* optional */ }
 
-      // Device info
+      // Device fingerprint for anti-cheat
+      const fingerprint = getDeviceFingerprint();
       const deviceInfo = {
         userAgent: navigator.userAgent,
         screenWidth: screen.width,
         screenHeight: screen.height,
         platform: navigator.platform,
+        fingerprint,
       };
 
-      // Simpan absensi
+      // Check if this device is already registered to another student
+      const { data: existingProfile } = await supabase
+        .from('profiles')
+        .select('id')
+        .eq('device_fingerprint', fingerprint)
+        .neq('id', user.id)
+        .single();
+
+      if (existingProfile) {
+        setResult('error');
+        setMessage('Perangkat ini sudah terdaftar untuk siswa lain. Hubungi admin.');
+        return;
+      }
+
+      // Save device fingerprint to profile
+      await supabase.from('profiles').update({ device_fingerprint: fingerprint }).eq('id', user.id);
+
+      // Save attendance
       if (session.tipe === 'mapel' && session.jadwal_id) {
         const { error } = await supabase.from('absensi_mapel').insert({
           siswa_id: user.id,
@@ -111,7 +153,6 @@ const ScanAbsensiPage: React.FC = () => {
             placeholder="Paste QR code content disini..."
             className="font-mono text-sm"
           />
-          <p className="text-xs text-muted-foreground mt-1">Salin isi QR code dan paste di sini</p>
         </div>
 
         <Button onClick={handleScan} disabled={scanning || !token.trim()} className="w-full gradient-siswa text-primary-foreground">
@@ -119,18 +160,27 @@ const ScanAbsensiPage: React.FC = () => {
         </Button>
 
         {result && (
-          <div className={`p-4 rounded-xl flex items-center gap-3 ${result === 'success' ? 'bg-emerald-50 border border-emerald-200' : 'bg-red-50 border border-red-200'}`}>
-            {result === 'success' ? <CheckCircle className="w-6 h-6 text-emerald-500" /> : <XCircle className="w-6 h-6 text-red-500" />}
-            <p className={`text-sm font-medium ${result === 'success' ? 'text-emerald-800' : 'text-red-800'}`}>{message}</p>
+          <div className={`p-4 rounded-xl flex items-center gap-3 ${result === 'success' ? 'bg-accent border border-border' : 'bg-destructive/10 border border-destructive/20'}`}>
+            {result === 'success' ? <CheckCircle className="w-6 h-6 text-primary" /> : <XCircle className="w-6 h-6 text-destructive" />}
+            <p className={`text-sm font-medium ${result === 'success' ? 'text-foreground' : 'text-destructive'}`}>{message}</p>
           </div>
         )}
       </div>
 
-      <div className="glass-card p-4 flex items-center gap-3">
-        <MapPin className="w-5 h-5 text-muted-foreground" />
-        <div>
-          <p className="text-sm font-medium text-foreground">Validasi Lokasi</p>
-          <p className="text-xs text-muted-foreground">Lokasi GPS akan dicatat untuk verifikasi kehadiran</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="glass-card p-4 flex items-center gap-3">
+          <MapPin className="w-5 h-5 text-muted-foreground" />
+          <div>
+            <p className="text-sm font-medium text-foreground">Validasi GPS</p>
+            <p className="text-xs text-muted-foreground">Lokasi dicatat otomatis</p>
+          </div>
+        </div>
+        <div className="glass-card p-4 flex items-center gap-3">
+          <Smartphone className="w-5 h-5 text-muted-foreground" />
+          <div>
+            <p className="text-sm font-medium text-foreground">1 Device = 1 Siswa</p>
+            <p className="text-xs text-muted-foreground">Anti titip absen</p>
+          </div>
         </div>
       </div>
     </div>
