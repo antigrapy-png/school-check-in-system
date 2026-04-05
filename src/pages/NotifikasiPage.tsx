@@ -60,7 +60,7 @@ const NotifikasiPage: React.FC = () => {
       const { data } = await supabase.from('profiles').select('id').is('deleted_at', null);
       targetUsers = (data || []).map(p => p.id);
     } else {
-      const { data: roles } = await supabase.from('user_roles').select('user_id').eq('role', form.target);
+      const { data: roles } = await supabase.from('user_roles').select('user_id').eq('role', form.target as any);
       targetUsers = (roles || []).map(r => r.user_id);
     }
 
