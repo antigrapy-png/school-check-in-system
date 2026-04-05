@@ -460,6 +460,39 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          created_at: string | null
+          created_by: string | null
+          id: string
+          is_read: boolean | null
+          message: string
+          title: string
+          type: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          is_read?: boolean | null
+          message: string
+          title: string
+          type?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          is_read?: boolean | null
+          message?: string
+          title?: string
+          type?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       permissions: {
         Row: {
           id: string
@@ -483,6 +516,7 @@ export type Database = {
           avatar_url: string | null
           created_at: string
           deleted_at: string | null
+          device_fingerprint: string | null
           full_name: string
           id: string
           is_ketua_kelas: boolean | null
@@ -497,6 +531,7 @@ export type Database = {
           avatar_url?: string | null
           created_at?: string
           deleted_at?: string | null
+          device_fingerprint?: string | null
           full_name: string
           id: string
           is_ketua_kelas?: boolean | null
@@ -511,6 +546,7 @@ export type Database = {
           avatar_url?: string | null
           created_at?: string
           deleted_at?: string | null
+          device_fingerprint?: string | null
           full_name?: string
           id?: string
           is_ketua_kelas?: boolean | null

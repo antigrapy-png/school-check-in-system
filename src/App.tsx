@@ -19,6 +19,11 @@ import ScanAbsensiPage from "@/pages/ScanAbsensiPage";
 import TahunAjaranPage from "@/pages/TahunAjaranPage";
 import GuruPage from "@/pages/GuruPage";
 import SiswaPage from "@/pages/SiswaPage";
+import ProfilePage from "@/pages/ProfilePage";
+import ActivityLogPage from "@/pages/ActivityLogPage";
+import NotifikasiPage from "@/pages/NotifikasiPage";
+import ImportPage from "@/pages/ImportPage";
+import RekapAbsensiPage from "@/pages/RekapAbsensiPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -48,6 +53,7 @@ const App = () => (
                       <Route path="tahun-ajaran" element={<TahunAjaranPage />} />
                       <Route path="guru" element={<GuruPage />} />
                       <Route path="siswa" element={<SiswaPage />} />
+                      <Route path="import" element={<ImportPage />} />
                       {/* Jadwal */}
                       <Route path="jadwal" element={<JadwalPage />} />
                       <Route path="jadwal-saya" element={<JadwalPage />} />
@@ -55,11 +61,16 @@ const App = () => (
                       <Route path="absensi" element={<AbsensiPage />} />
                       <Route path="absensi-mapel" element={<AbsensiPage />} />
                       <Route path="scan" element={<ScanAbsensiPage />} />
+                      <Route path="rekap" element={<RekapAbsensiPage />} />
                       {/* Perizinan */}
                       <Route path="perizinan" element={<PerizinanPage />} />
                       {/* Laporan */}
                       <Route path="laporan" element={<LaporanPage />} />
                       <Route path="riwayat" element={<LaporanPage />} />
+                      {/* Lainnya */}
+                      <Route path="profil" element={<ProfilePage />} />
+                      <Route path="notifikasi" element={<NotifikasiPage />} />
+                      <Route path="activity-log" element={<ActivityLogPage />} />
                     </Routes>
                   </DashboardLayout>
                 </ProtectedRoute>
