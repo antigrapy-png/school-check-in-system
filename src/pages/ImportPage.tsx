@@ -42,7 +42,7 @@ const ImportPage: React.FC = () => {
           identifier: cols[1] || '',
           kelas: cols[2] || '',
           password: cols[3] || 'password123',
-          status: 'pending',
+          status: 'pending' as const,
         };
       }).filter(r => r.full_name && r.identifier);
 
