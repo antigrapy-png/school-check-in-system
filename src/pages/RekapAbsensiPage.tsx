@@ -5,7 +5,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { ClipboardList, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ClipboardList, Download, FileSpreadsheet } from 'lucide-react';
 
 interface RekapSiswa {
   id: string;
@@ -87,18 +88,50 @@ const RekapAbsensiPage: React.FC = () => {
     fetchRekap();
   }, [selectedKelas]);
 
+  const exportCSV = () => {
+    if (rekap.length === 0) return;
+    const header = 'No,Nama,NIS,Hadir,Izin,Sakit,Alpha,Total,Persentase\n';
+    const rows = rekap.map((r, i) => `${i + 1},${r.full_name},${r.nis},${r.hadir},${r.izin},${r.sakit},${r.alpha},${r.total},${r.percentage}%`).join('\n');
+    const blob = new Blob(['\ufeff' + header + rows], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url;
+    a.download = `rekap-absensi-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click(); URL.revokeObjectURL(url);
+  };
+
+  const exportExcel = () => {
+    if (rekap.length === 0) return;
+    let html = '<html><head><meta charset="utf-8"></head><body><h2>Rekap Absensi</h2>';
+    html += '<table border="1" style="border-collapse:collapse"><tr><th>No</th><th>Nama</th><th>NIS</th><th>Hadir</th><th>Izin</th><th>Sakit</th><th>Alpha</th><th>Total</th><th>%</th></tr>';
+    rekap.forEach((r, i) => { html += `<tr><td>${i+1}</td><td>${r.full_name}</td><td>${r.nis}</td><td>${r.hadir}</td><td>${r.izin}</td><td>${r.sakit}</td><td>${r.alpha}</td><td>${r.total}</td><td>${r.percentage}%</td></tr>`; });
+    html += '</table></body></html>';
+    const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url;
+    a.download = `rekap-absensi-${new Date().toISOString().split('T')[0]}.xls`;
+    a.click(); URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
           <ClipboardList className="w-6 h-6" /> Rekap Absensi
         </h2>
-        {role !== 'siswa' && (
-          <Select value={selectedKelas} onValueChange={setSelectedKelas}>
-            <SelectTrigger className="w-48"><SelectValue placeholder="Pilih kelas" /></SelectTrigger>
-            <SelectContent>{kelasList.map(k => <SelectItem key={k.id} value={k.id}>{k.nama}</SelectItem>)}</SelectContent>
-          </Select>
-        )}
+        <div className="flex gap-2 flex-wrap">
+          {role !== 'siswa' && (
+            <Select value={selectedKelas} onValueChange={setSelectedKelas}>
+              <SelectTrigger className="w-48"><SelectValue placeholder="Pilih kelas" /></SelectTrigger>
+              <SelectContent>{kelasList.map(k => <SelectItem key={k.id} value={k.id}>{k.nama}</SelectItem>)}</SelectContent>
+            </Select>
+          )}
+          <Button variant="outline" size="sm" onClick={exportCSV} disabled={rekap.length === 0}>
+            <Download className="w-4 h-4 mr-1" /> CSV
+          </Button>
+          <Button variant="outline" size="sm" onClick={exportExcel} disabled={rekap.length === 0}>
+            <FileSpreadsheet className="w-4 h-4 mr-1" /> Excel
+          </Button>
+        </div>
       </div>
 
       {selectedKelas && (
