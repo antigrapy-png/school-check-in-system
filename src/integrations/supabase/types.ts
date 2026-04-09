@@ -79,6 +79,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "absensi_harian_siswa_id_fkey"
+            columns: ["siswa_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "absensi_harian_tahun_ajaran_id_fkey"
             columns: ["tahun_ajaran_id"]
             isOneToOne: false
@@ -146,6 +153,13 @@ export type Database = {
             columns: ["qr_session_id"]
             isOneToOne: false
             referencedRelation: "qr_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "absensi_mapel_siswa_id_fkey"
+            columns: ["siswa_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
           {
@@ -251,6 +265,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "izin_siswa_id_fkey"
+            columns: ["siswa_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "izin_tahun_ajaran_id_fkey"
             columns: ["tahun_ajaran_id"]
             isOneToOne: false
@@ -307,6 +328,13 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "jadwal_guru_id_fkey"
+            columns: ["guru_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "jadwal_kelas_id_fkey"
             columns: ["kelas_id"]
             isOneToOne: false
@@ -358,6 +386,50 @@ export type Database = {
           updated_at?: string | null
         }
         Relationships: []
+      }
+      kalender_akademik: {
+        Row: {
+          created_at: string | null
+          deskripsi: string | null
+          id: string
+          judul: string
+          tahun_ajaran_id: string | null
+          tanggal_mulai: string
+          tanggal_selesai: string
+          tipe: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          deskripsi?: string | null
+          id?: string
+          judul: string
+          tahun_ajaran_id?: string | null
+          tanggal_mulai: string
+          tanggal_selesai: string
+          tipe?: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          deskripsi?: string | null
+          id?: string
+          judul?: string
+          tahun_ajaran_id?: string | null
+          tanggal_mulai?: string
+          tanggal_selesai?: string
+          tipe?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "kalender_akademik_tahun_ajaran_id_fkey"
+            columns: ["tahun_ajaran_id"]
+            isOneToOne: false
+            referencedRelation: "tahun_ajaran"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       kelas: {
         Row: {
@@ -611,6 +683,13 @@ export type Database = {
           token?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "qr_sessions_guru_id_fkey"
+            columns: ["guru_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "qr_sessions_jadwal_id_fkey"
             columns: ["jadwal_id"]
