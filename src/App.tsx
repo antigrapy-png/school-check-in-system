@@ -7,6 +7,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 import LoginPage from "@/pages/LoginPage";
+import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
 import DashboardPage from "@/pages/DashboardPage";
 import JurusanPage from "@/pages/JurusanPage";
 import KelasPage from "@/pages/KelasPage";
@@ -24,6 +25,7 @@ import ActivityLogPage from "@/pages/ActivityLogPage";
 import NotifikasiPage from "@/pages/NotifikasiPage";
 import ImportPage from "@/pages/ImportPage";
 import RekapAbsensiPage from "@/pages/RekapAbsensiPage";
+import KalenderPage from "@/pages/KalenderPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +40,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
             <Route
               path="/dashboard/*"
@@ -67,6 +70,8 @@ const App = () => (
                       {/* Laporan */}
                       <Route path="laporan" element={<LaporanPage />} />
                       <Route path="riwayat" element={<LaporanPage />} />
+                      {/* Kalender */}
+                      <Route path="kalender" element={<KalenderPage />} />
                       {/* Lainnya */}
                       <Route path="profil" element={<ProfilePage />} />
                       <Route path="notifikasi" element={<NotifikasiPage />} />
