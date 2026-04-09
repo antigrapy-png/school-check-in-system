@@ -80,17 +80,12 @@ const ImportPage: React.FC = () => {
         if (authErr) throw authErr;
         if (!authData.user) throw new Error('Gagal buat user');
 
-        const profileUpdate: Record<string, any> = { full_name: row.full_name };
         if (importType === 'guru') {
-          profileUpdate.nip = row.identifier;
+          await supabase.from('profiles').update({ full_name: row.full_name, nip: row.identifier }).eq('id', authData.user.id);
         } else {
-          profileUpdate.nis = row.identifier;
-          if (row.kelas && kelasList[row.kelas]) {
-            profileUpdate.kelas_id = kelasList[row.kelas];
-          }
+          const kelasId = row.kelas && kelasList[row.kelas] ? kelasList[row.kelas] : null;
+          await supabase.from('profiles').update({ full_name: row.full_name, nis: row.identifier, kelas_id: kelasId }).eq('id', authData.user.id);
         }
-
-        await supabase.from('profiles').update(profileUpdate).eq('id', authData.user.id);
         await supabase.from('user_roles').insert({ user_id: authData.user.id, role: importType as any });
 
         updatedRows[i] = { ...row, status: 'success', message: 'Berhasil' };
