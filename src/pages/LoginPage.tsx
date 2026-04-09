@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -137,6 +137,10 @@ const LoginPage: React.FC = () => {
             <Button type="submit" disabled={loading} className={`w-full h-12 rounded-xl text-base font-semibold gradient-${activeRole} text-primary-foreground`}>
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Masuk'}
             </Button>
+
+            <div className="text-center">
+              <Link to="/forgot-password" className="text-sm text-primary hover:underline">Lupa Password?</Link>
+            </div>
           </form>
         </div>
 
