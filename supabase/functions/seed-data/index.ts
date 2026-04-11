@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
       const commonMapel = mapelList.filter(m => !["PW","BD","PBO","TKRO","TBOD","PKS","TEID"].includes(m.kode));
 
       for (const kelas of kelasList.slice(0, 10)) {
-        for (let hari = 1; hari <= 6; hari++) {
+        for (let hari = 1; hari <= 5; hari++) {
           // 4 jam per hari per kelas
           const slotsPerDay = [0, 1, 2, 3];
           for (const si of slotsPerDay) {
