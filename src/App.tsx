@@ -26,6 +26,7 @@ import NotifikasiPage from "@/pages/NotifikasiPage";
 import ImportPage from "@/pages/ImportPage";
 import RekapAbsensiPage from "@/pages/RekapAbsensiPage";
 import KalenderPage from "@/pages/KalenderPage";
+import KartuSiswaPage from "@/pages/KartuSiswaPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
