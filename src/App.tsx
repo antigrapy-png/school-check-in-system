@@ -26,6 +26,7 @@ import NotifikasiPage from "@/pages/NotifikasiPage";
 import ImportPage from "@/pages/ImportPage";
 import RekapAbsensiPage from "@/pages/RekapAbsensiPage";
 import KalenderPage from "@/pages/KalenderPage";
+import KartuSiswaPage from "@/pages/KartuSiswaPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -72,6 +73,8 @@ const App = () => (
                       <Route path="riwayat" element={<LaporanPage />} />
                       {/* Kalender */}
                       <Route path="kalender" element={<KalenderPage />} />
+                      {/* Kartu Siswa */}
+                      <Route path="kartu-siswa" element={<KartuSiswaPage />} />
                       {/* Lainnya */}
                       <Route path="profil" element={<ProfilePage />} />
                       <Route path="notifikasi" element={<NotifikasiPage />} />

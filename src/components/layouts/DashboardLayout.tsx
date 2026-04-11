@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import {
   LayoutDashboard, Users, GraduationCap, BookOpen, Calendar,
   ClipboardList, QrCode, FileText, LogOut, Shield,
-  ChevronLeft, ChevronRight, Bell, User, Upload, Activity, Menu, X
+  ChevronLeft, ChevronRight, Bell, User, Upload, Activity, Menu, X, CreditCard
 } from 'lucide-react';
 import type { AppRole } from '@/types/auth';
 
@@ -27,6 +27,7 @@ const menuConfig: Record<AppRole, { label: string; icon: React.ReactNode; path: 
     { label: 'Laporan', icon: <FileText className="w-5 h-5" />, path: '/dashboard/laporan' },
     { label: 'Kalender', icon: <Calendar className="w-5 h-5" />, path: '/dashboard/kalender' },
     { label: 'Notifikasi', icon: <Bell className="w-5 h-5" />, path: '/dashboard/notifikasi' },
+    { label: 'Kartu Siswa', icon: <CreditCard className="w-5 h-5" />, path: '/dashboard/kartu-siswa' },
     { label: 'Activity Log', icon: <Activity className="w-5 h-5" />, path: '/dashboard/activity-log' },
   ],
   guru: [
