@@ -129,7 +129,7 @@ Deno.serve(async (req) => {
     const { count: izinCount } = await supabase.from("izin").select("id", { count: "exact", head: true });
     if ((izinCount || 0) === 0) {
       const izinRows: any[] = [];
-      const tipes = ["sakit", "izin", "sakit", "izin", "dispensasi"];
+      const tipes = ["sakit", "izin", "sakit", "izin", "sakit"];
       const alasanList = [
         "Demam dan flu", "Acara keluarga", "Kontrol ke dokter", 
         "Lomba antar sekolah", "Sakit perut", "Urusan keluarga mendesak",
