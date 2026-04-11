@@ -77,7 +77,10 @@ Deno.serve(async (req) => {
       // Insert in batches
       for (let i = 0; i < jadwalRows.length; i += 50) {
         const batch = jadwalRows.slice(i, i + 50);
-        await supabase.from("jadwal").insert(batch);
+        const { error } = await supabase.from("jadwal").insert(batch);
+        if (error) {
+          results.push(`ERROR jadwal batch ${i}: ${error.message}`);
+        }
       }
       results.push(`OK: ${jadwalRows.length} jadwal records created`);
     } else {
@@ -112,7 +115,10 @@ Deno.serve(async (req) => {
       // Insert in batches of 100
       for (let i = 0; i < absRows.length; i += 100) {
         const batch = absRows.slice(i, i + 100);
-        await supabase.from("absensi_harian").insert(batch);
+        const { error } = await supabase.from("absensi_harian").insert(batch);
+        if (error) {
+          results.push(`ERROR absensi batch ${i}: ${error.message}`);
+        }
       }
       results.push(`OK: ${absRows.length} absensi_harian records created`);
     } else {
@@ -157,7 +163,8 @@ Deno.serve(async (req) => {
         });
       }
 
-      await supabase.from("izin").insert(izinRows);
+      const { error: izinErr } = await supabase.from("izin").insert(izinRows);
+      if (izinErr) results.push(`ERROR izin: ${izinErr.message}`);
       results.push(`OK: ${izinRows.length} izin records created`);
     } else {
       results.push(`SKIP: izin already has ${izinCount} records`);
