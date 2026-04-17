@@ -9,12 +9,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import type { Tables } from '@/integrations/supabase/types';
 
 const TahunAjaranPage: React.FC = () => {
-  const [data, setData] = useState<any[]>([]);
+  const [data, setData] = useState<Tables<'tahun_ajaran'>[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [editing, setEditing] = useState<any>(null);
+  const [editing, setEditing] = useState<Tables<'tahun_ajaran'> | null>(null);
   const [form, setForm] = useState({ nama: '', tanggal_mulai: '', tanggal_selesai: '', is_active: false });
 
   const fetchData = async () => {
@@ -49,7 +50,7 @@ const TahunAjaranPage: React.FC = () => {
     toast.success('Dihapus'); fetchData();
   };
 
-  const openEdit = (item: any) => {
+  const openEdit = (item: Tables<'tahun_ajaran'>) => {
     setEditing(item);
     setForm({ nama: item.nama, tanggal_mulai: item.tanggal_mulai, tanggal_selesai: item.tanggal_selesai, is_active: item.is_active });
     setDialogOpen(true);

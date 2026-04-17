@@ -6,9 +6,10 @@ import { Input } from '@/components/ui/input';
 import { Activity, Search } from 'lucide-react';
 import { format } from 'date-fns';
 import { id as idLocale } from 'date-fns/locale';
+import type { Tables } from '@/integrations/supabase/types';
 
 const ActivityLogPage: React.FC = () => {
-  const [logs, setLogs] = useState<any[]>([]);
+  const [logs, setLogs] = useState<Tables<'activity_logs'>[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
 

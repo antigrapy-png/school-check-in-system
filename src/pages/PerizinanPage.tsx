@@ -11,6 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Plus, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { toast } from 'sonner';
+import type { Tables } from '@/integrations/supabase/types';
 
 const statusIcons: Record<string, React.ReactNode> = {
   pending: <Clock className="w-4 h-4 text-amber-500" />,
@@ -26,12 +27,12 @@ const statusBadge: Record<string, string> = {
 
 const PerizinanPage: React.FC = () => {
   const { user, role, profile } = useAuth();
-  const [data, setData] = useState<any[]>([]);
+  const [data, setData] = useState<(Tables<'izin'> & { siswa?: { full_name: string, nis: string | null } | null, kelas?: { nama: string } | null, approver?: { full_name: string } | null })[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [form, setForm] = useState({ tipe: 'izin', tanggal_mulai: '', tanggal_selesai: '', alasan: '' });
 
-  const fetchData = async () => {
+  const fetchData = React.useCallback(async () => {
     let query = supabase.from('izin')
       .select('*, siswa:siswa_id(full_name, nis), kelas:kelas_id(nama), approver:approved_by(full_name)')
       .order('created_at', { ascending: false });
@@ -43,9 +44,9 @@ const PerizinanPage: React.FC = () => {
     if (error) toast.error('Gagal memuat data');
     setData(data || []);
     setLoading(false);
-  };
+  }, [role, user]);
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => { fetchData(); }, [fetchData]);
 
   // Realtime subscription
   useEffect(() => {
@@ -53,7 +54,7 @@ const PerizinanPage: React.FC = () => {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'izin' }, () => fetchData())
       .subscribe();
     return () => { supabase.removeChannel(channel); };
-  }, []);
+  }, [fetchData]);
 
   const handleSubmit = async () => {
     if (!form.tanggal_mulai || !form.tanggal_selesai || !form.alasan) { toast.error('Semua field wajib diisi'); return; }
@@ -131,8 +132,8 @@ const PerizinanPage: React.FC = () => {
             : data.length === 0 ? <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground">Tidak ada data</TableCell></TableRow>
             : data.map(item => (
               <TableRow key={item.id}>
-                {role !== 'siswa' && <TableCell className="font-medium">{(item.siswa as any)?.full_name || '-'}</TableCell>}
-                <TableCell>{(item.kelas as any)?.nama || '-'}</TableCell>
+                {role !== 'siswa' && <TableCell className="font-medium">{item.siswa?.full_name || '-'}</TableCell>}
+                <TableCell>{item.kelas?.nama || '-'}</TableCell>
                 <TableCell><Badge variant="outline" className="capitalize">{item.tipe}</Badge></TableCell>
                 <TableCell className="text-sm">{item.tanggal_mulai} s/d {item.tanggal_selesai}</TableCell>
                 <TableCell className="text-sm text-muted-foreground max-w-48 truncate">{item.alasan}</TableCell>

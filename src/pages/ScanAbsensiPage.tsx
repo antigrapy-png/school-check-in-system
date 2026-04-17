@@ -45,7 +45,7 @@ const ScanAbsensiPage: React.FC = () => {
     setResult(null);
 
     try {
-      let qrPayload: any;
+      let qrPayload: { token: string };
       try { qrPayload = JSON.parse(token); } catch { qrPayload = { token }; }
 
       // Validate QR session
@@ -126,9 +126,9 @@ const ScanAbsensiPage: React.FC = () => {
       setResult('success');
       setMessage('Absensi berhasil dicatat! ✅');
       toast.success('Absensi berhasil!');
-    } catch (err: any) {
+    } catch (err: unknown) {
       setResult('error');
-      setMessage(err.message || 'Terjadi kesalahan');
+      setMessage(err instanceof Error ? err.message : 'Terjadi kesalahan');
     } finally {
       setScanning(false);
     }

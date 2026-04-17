@@ -7,14 +7,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import { FileText, Download, TrendingUp, FileSpreadsheet } from 'lucide-react';
+import type { Tables } from '@/integrations/supabase/types';
 
 const COLORS = ['hsl(var(--primary))', 'hsl(var(--accent-foreground))', 'hsl(38 92% 50%)', 'hsl(var(--destructive))'];
 
 const LaporanPage: React.FC = () => {
   const { role, user, profile } = useAuth();
-  const [kelasList, setKelasList] = useState<any[]>([]);
+  const [kelasList, setKelasList] = useState<Pick<Tables<'kelas'>, 'id' | 'nama'>[]>([]);
   const [selectedKelas, setSelectedKelas] = useState('');
-  const [absensiData, setAbsensiData] = useState<any[]>([]);
+  const [absensiData, setAbsensiData] = useState<(Tables<'absensi_harian'> & { siswa?: { full_name: string, nis: string | null } | null })[]>([]);
   const [summary, setSummary] = useState({ hadir: 0, izin: 0, sakit: 0, alpha: 0 });
   const [loading, setLoading] = useState(true);
   const [dateRange, setDateRange] = useState({ start: '', end: '' });
@@ -81,7 +82,7 @@ const LaporanPage: React.FC = () => {
   const exportCSV = () => {
     if (absensiData.length === 0) return;
     const header = 'Tanggal,Nama Siswa,NIS,Status\n';
-    const rows = absensiData.map(d => `${d.tanggal},${(d.siswa as any)?.full_name || ''},${(d.siswa as any)?.nis || ''},${d.status}`).join('\n');
+    const rows = absensiData.map(d => `${d.tanggal},${d.siswa?.full_name || ''},${d.siswa?.nis || ''},${d.status}`).join('\n');
     const blob = new Blob(['\ufeff' + header + rows], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url;
@@ -99,7 +100,7 @@ const LaporanPage: React.FC = () => {
     html += '<table border="1" style="border-collapse:collapse">';
     html += '<tr><th>No</th><th>Tanggal</th><th>Nama</th><th>NIS</th><th>Status</th></tr>';
     absensiData.forEach((d, i) => {
-      html += `<tr><td>${i + 1}</td><td>${d.tanggal}</td><td>${(d.siswa as any)?.full_name || ''}</td><td>${(d.siswa as any)?.nis || ''}</td><td>${d.status}</td></tr>`;
+      html += `<tr><td>${i + 1}</td><td>${d.tanggal}</td><td>${d.siswa?.full_name || ''}</td><td>${d.siswa?.nis || ''}</td><td>${d.status}</td></tr>`;
     });
     html += '</table></body></html>';
     const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
@@ -209,8 +210,8 @@ const LaporanPage: React.FC = () => {
                   {absensiData.slice(0, 100).map(item => (
                     <TableRow key={item.id}>
                       <TableCell className="font-mono text-sm">{item.tanggal}</TableCell>
-                      <TableCell>{(item.siswa as any)?.full_name}</TableCell>
-                      <TableCell className="font-mono text-muted-foreground">{(item.siswa as any)?.nis || '-'}</TableCell>
+                      <TableCell>{item.siswa?.full_name}</TableCell>
+                      <TableCell className="font-mono text-muted-foreground">{item.siswa?.nis || '-'}</TableCell>
                       <TableCell><Badge variant={item.status === 'hadir' ? 'default' : item.status === 'alpha' ? 'destructive' : 'secondary'}>{item.status}</Badge></TableCell>
                     </TableRow>
                   ))}

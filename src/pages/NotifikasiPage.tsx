@@ -12,10 +12,11 @@ import { Bell, Plus, CheckCheck, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { id as idLocale } from 'date-fns/locale';
+import type { Tables } from '@/integrations/supabase/types';
 
 const NotifikasiPage: React.FC = () => {
   const { user, role } = useAuth();
-  const [notifications, setNotifications] = useState<any[]>([]);
+  const [notifications, setNotifications] = useState<Tables<'notifications'>[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [form, setForm] = useState({ title: '', message: '', target: 'all' });
@@ -60,7 +61,7 @@ const NotifikasiPage: React.FC = () => {
       const { data } = await supabase.from('profiles').select('id').is('deleted_at', null);
       targetUsers = (data || []).map(p => p.id);
     } else {
-      const { data: roles } = await supabase.from('user_roles').select('user_id').eq('role', form.target as any);
+      const { data: roles } = await supabase.from('user_roles').select('user_id').eq('role', form.target as 'guru' | 'siswa');
       targetUsers = (roles || []).map(r => r.user_id);
     }
 

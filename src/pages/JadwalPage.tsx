@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Plus, Calendar } from 'lucide-react';
 import { toast } from 'sonner';
+import type { Tables } from '@/integrations/supabase/types';
 
 const HARI = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
 const JAM_RANGE: Record<number, string> = {
@@ -18,11 +19,11 @@ const JAM_RANGE: Record<number, string> = {
 
 const JadwalPage: React.FC = () => {
   const { role } = useAuth();
-  const [jadwal, setJadwal] = useState<any[]>([]);
-  const [kelasList, setKelasList] = useState<any[]>([]);
-  const [mapelList, setMapelList] = useState<any[]>([]);
-  const [guruList, setGuruList] = useState<any[]>([]);
-  const [semesterList, setSemesterList] = useState<any[]>([]);
+  const [jadwal, setJadwal] = useState<(Tables<'jadwal'> & { mapel?: { kode: string, nama: string } | null, guru?: { full_name: string } | null })[]>([]);
+  const [kelasList, setKelasList] = useState<Tables<'kelas'>[]>([]);
+  const [mapelList, setMapelList] = useState<Tables<'mapel'>[]>([]);
+  const [guruList, setGuruList] = useState<Pick<Tables<'profiles'>, 'id' | 'full_name' | 'nip'>[]>([]);
+  const [semesterList, setSemesterList] = useState<(Tables<'semester'> & { tahun_ajaran?: { nama: string } | null })[]>([]);
   const [selectedKelas, setSelectedKelas] = useState('');
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -43,16 +44,16 @@ const JadwalPage: React.FC = () => {
     setLoading(false);
   };
 
-  const fetchJadwal = async () => {
+  const fetchJadwal = React.useCallback(async () => {
     if (!selectedKelas) return;
     const { data } = await supabase.from('jadwal')
       .select('*, mapel:mapel_id(kode, nama), guru:guru_id(full_name)')
       .eq('kelas_id', selectedKelas).is('deleted_at', null).order('hari').order('jam_ke');
     setJadwal(data || []);
-  };
+  }, [selectedKelas]);
 
   useEffect(() => { fetchRefs(); }, []);
-  useEffect(() => { fetchJadwal(); }, [selectedKelas]);
+  useEffect(() => { fetchJadwal(); }, [fetchJadwal]);
 
   const handleSubmit = async () => {
     const jamInfo = JAM_RANGE[parseInt(form.jam_ke)];
@@ -78,7 +79,7 @@ const JadwalPage: React.FC = () => {
   };
 
   // Buat grid jadwal per hari
-  const jadwalGrid: Record<number, Record<number, any>> = {};
+  const jadwalGrid: Record<number, Record<number, (Tables<'jadwal'> & { mapel?: { kode: string, nama: string } | null, guru?: { full_name: string } | null })>> = {};
   jadwal.forEach(j => { if (!jadwalGrid[j.hari]) jadwalGrid[j.hari] = {}; jadwalGrid[j.hari][j.jam_ke] = j; });
 
   return (
@@ -103,7 +104,7 @@ const JadwalPage: React.FC = () => {
                     <div><Label>Hari</Label><Select value={form.hari} onValueChange={v => setForm({...form, hari: v})}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{[1,2,3,4,5].map(h => <SelectItem key={h} value={String(h)}>{HARI[h]}</SelectItem>)}</SelectContent></Select></div>
                     <div><Label>Jam Ke</Label><Select value={form.jam_ke} onValueChange={v => setForm({...form, jam_ke: v})}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{Object.entries(JAM_RANGE).map(([k,v]) => <SelectItem key={k} value={k}>Jam {k} ({v})</SelectItem>)}</SelectContent></Select></div>
                   </div>
-                  <div><Label>Semester</Label><Select value={form.semester_id} onValueChange={v => setForm({...form, semester_id: v})}><SelectTrigger><SelectValue placeholder="Pilih semester" /></SelectTrigger><SelectContent>{semesterList.map(s => <SelectItem key={s.id} value={s.id}>{(s.tahun_ajaran as any)?.nama} - {s.tipe} {s.is_active ? '(Aktif)' : ''}</SelectItem>)}</SelectContent></Select></div>
+                  <div><Label>Semester</Label><Select value={form.semester_id} onValueChange={v => setForm({...form, semester_id: v})}><SelectTrigger><SelectValue placeholder="Pilih semester" /></SelectTrigger><SelectContent>{semesterList.map(s => <SelectItem key={s.id} value={s.id}>{s.tahun_ajaran?.nama} - {s.tipe} {s.is_active ? '(Aktif)' : ''}</SelectItem>)}</SelectContent></Select></div>
                   <Button onClick={handleSubmit} className="w-full">Simpan</Button>
                 </div>
               </DialogContent>
@@ -130,8 +131,8 @@ const JadwalPage: React.FC = () => {
                     <TableCell key={hari} className="text-center p-1">
                       {item ? (
                         <div className="bg-primary/10 rounded-lg p-2 text-xs">
-                          <p className="font-medium text-foreground">{(item.mapel as any)?.nama}</p>
-                          <p className="text-muted-foreground">{(item.guru as any)?.full_name}</p>
+                          <p className="font-medium text-foreground">{item.mapel?.nama}</p>
+                          <p className="text-muted-foreground">{item.guru?.full_name}</p>
                         </div>
                       ) : (
                         <div className="text-muted-foreground/30 text-xs">-</div>

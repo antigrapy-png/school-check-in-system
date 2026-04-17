@@ -12,15 +12,16 @@ import SearchInput from '@/components/common/SearchInput';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import PageHeader from '@/components/common/PageHeader';
 import { toast } from 'sonner';
+import type { Tables } from '@/integrations/supabase/types';
 
 const SiswaPage: React.FC = () => {
-  const [data, setData] = useState<any[]>([]);
-  const [kelasList, setKelasList] = useState<any[]>([]);
+  const [data, setData] = useState<(Tables<'profiles'> & { kelas?: { nama: string } | null, jurusan?: { kode: string, nama: string } | null })[]>([]);
+  const [kelasList, setKelasList] = useState<Tables<'kelas'>[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterKelas, setFilterKelas] = useState('all');
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [editing, setEditing] = useState<any>(null);
+  const [editing, setEditing] = useState<Tables<'profiles'> | null>(null);
   const [form, setForm] = useState({ full_name: '', nis: '', kelas_id: '', password: '' });
 
   const fetchData = async () => {
@@ -77,7 +78,7 @@ const SiswaPage: React.FC = () => {
 
       await supabase.from('user_roles').insert({
         user_id: authData.user.id,
-        role: 'siswa' as any,
+        role: 'siswa',
       });
 
       toast.success('Siswa berhasil ditambahkan');
@@ -95,7 +96,7 @@ const SiswaPage: React.FC = () => {
     fetchData();
   };
 
-  const openEdit = (item: any) => {
+  const openEdit = (item: (Tables<'profiles'> & { kelas?: { nama: string } | null, jurusan?: { kode: string, nama: string } | null })) => {
     setEditing(item);
     setForm({ full_name: item.full_name, nis: item.nis || '', kelas_id: item.kelas_id || '', password: '' });
     setDialogOpen(true);
@@ -174,8 +175,8 @@ const SiswaPage: React.FC = () => {
                 <TableCell>{i + 1}</TableCell>
                 <TableCell className="font-medium">{item.full_name}</TableCell>
                 <TableCell className="font-mono text-muted-foreground">{item.nis || '-'}</TableCell>
-                <TableCell>{(item.kelas as any)?.nama || <span className="text-muted-foreground italic">Belum diassign</span>}</TableCell>
-                <TableCell>{(item.jurusan as any)?.kode || '-'}</TableCell>
+                <TableCell>{item.kelas?.nama || <span className="text-muted-foreground italic">Belum diassign</span>}</TableCell>
+                <TableCell>{item.jurusan?.kode || '-'}</TableCell>
                 <TableCell>
                   <div className="flex gap-1">
                     <Button size="icon" variant="ghost" onClick={() => openEdit(item)}><Pencil className="w-4 h-4" /></Button>
