@@ -8,14 +8,15 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Plus, Pencil, Trash2, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import type { Tables } from '@/integrations/supabase/types';
 
 const MapelPage: React.FC = () => {
-  const [data, setData] = useState<any[]>([]);
-  const [jurusanList, setJurusanList] = useState<any[]>([]);
+  const [data, setData] = useState<(Tables<'mapel'> & { jurusan?: { kode: string, nama: string } | null })[]>([]);
+  const [jurusanList, setJurusanList] = useState<Tables<'jurusan'>[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [editing, setEditing] = useState<any>(null);
+  const [editing, setEditing] = useState<Tables<'mapel'> | null>(null);
   const [form, setForm] = useState({ kode: '', nama: '', jurusan_id: '', jam_per_minggu: '2' });
 
   const fetchData = async () => {
@@ -49,7 +50,7 @@ const MapelPage: React.FC = () => {
     if (error) toast.error('Gagal menghapus'); else { toast.success('Mapel dihapus'); fetchData(); }
   };
 
-  const openEdit = (item: any) => {
+  const openEdit = (item: (Tables<'mapel'> & { jurusan?: { kode: string, nama: string } | null })) => {
     setEditing(item);
     setForm({ kode: item.kode, nama: item.nama, jurusan_id: item.jurusan_id || '', jam_per_minggu: String(item.jam_per_minggu) });
     setDialogOpen(true);
@@ -95,7 +96,7 @@ const MapelPage: React.FC = () => {
               <TableRow key={item.id}>
                 <TableCell className="font-mono font-medium">{item.kode}</TableCell>
                 <TableCell>{item.nama}</TableCell>
-                <TableCell className="text-muted-foreground">{(item.jurusan as any)?.nama || 'Umum'}</TableCell>
+                <TableCell className="text-muted-foreground">{item.jurusan?.nama || 'Umum'}</TableCell>
                 <TableCell>{item.jam_per_minggu}</TableCell>
                 <TableCell><div className="flex gap-1"><Button size="icon" variant="ghost" onClick={() => openEdit(item)}><Pencil className="w-4 h-4" /></Button><Button size="icon" variant="ghost" className="text-destructive" onClick={() => handleDelete(item.id)}><Trash2 className="w-4 h-4" /></Button></div></TableCell>
               </TableRow>

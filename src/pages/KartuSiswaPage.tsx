@@ -6,13 +6,14 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { QRCodeSVG } from 'qrcode.react';
 import { CreditCard, Printer, Download, GraduationCap } from 'lucide-react';
+import type { Tables } from '@/integrations/supabase/types';
 
 const KartuSiswaPage: React.FC = () => {
   const { role, profile } = useAuth();
-  const [kelasList, setKelasList] = useState<any[]>([]);
+  const [kelasList, setKelasList] = useState<Tables<'kelas'>[]>([]);
   const [selectedKelas, setSelectedKelas] = useState('');
-  const [siswaList, setSiswaList] = useState<any[]>([]);
-  const [selectedSiswa, setSelectedSiswa] = useState<any>(null);
+  const [siswaList, setSiswaList] = useState<Tables<'profiles'>[]>([]);
+  const [selectedSiswa, setSelectedSiswa] = useState<Tables<'profiles'> | null>(null);
   const printRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -73,7 +74,7 @@ const KartuSiswaPage: React.FC = () => {
     printWindow.print();
   };
 
-  const CardPreview: React.FC<{ siswa: any; kelasNama?: string }> = ({ siswa, kelasNama }) => {
+  const CardPreview: React.FC<{ siswa: Tables<'profiles'>; kelasNama?: string }> = ({ siswa, kelasNama }) => {
     const qrValue = JSON.stringify({ id: siswa.id, nis: siswa.nis, name: siswa.full_name });
     return (
       <div className="w-[340px] rounded-2xl border-2 border-primary overflow-hidden shadow-lg bg-card">

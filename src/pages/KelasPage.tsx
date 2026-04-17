@@ -8,15 +8,16 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Plus, Pencil, Trash2, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import type { Tables } from '@/integrations/supabase/types';
 
 const KelasPage: React.FC = () => {
-  const [data, setData] = useState<any[]>([]);
-  const [jurusanList, setJurusanList] = useState<any[]>([]);
-  const [tahunList, setTahunList] = useState<any[]>([]);
+  const [data, setData] = useState<(Tables<'kelas'> & { jurusan?: { kode: string, nama: string } | null, tahun_ajaran?: { nama: string } | null })[]>([]);
+  const [jurusanList, setJurusanList] = useState<Tables<'jurusan'>[]>([]);
+  const [tahunList, setTahunList] = useState<Tables<'tahun_ajaran'>[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [editing, setEditing] = useState<any>(null);
+  const [editing, setEditing] = useState<Tables<'kelas'> | null>(null);
   const [form, setForm] = useState({ jurusan_id: '', tingkat: '10', nomor_kelas: '1', tahun_ajaran_id: '' });
 
   const fetchData = async () => {
@@ -54,7 +55,7 @@ const KelasPage: React.FC = () => {
     if (error) toast.error('Gagal menghapus'); else { toast.success('Kelas dihapus'); fetchData(); }
   };
 
-  const openEdit = (item: any) => {
+  const openEdit = (item: (Tables<'kelas'> & { jurusan?: { kode: string, nama: string } | null, tahun_ajaran?: { nama: string } | null })) => {
     setEditing(item);
     setForm({ jurusan_id: item.jurusan_id, tingkat: String(item.tingkat), nomor_kelas: String(item.nomor_kelas), tahun_ajaran_id: item.tahun_ajaran_id });
     setDialogOpen(true);
@@ -115,9 +116,9 @@ const KelasPage: React.FC = () => {
             : filtered.map(item => (
               <TableRow key={item.id}>
                 <TableCell className="font-medium">{item.nama}</TableCell>
-                <TableCell>{(item.jurusan as any)?.nama || '-'}</TableCell>
+                <TableCell>{item.jurusan?.nama || '-'}</TableCell>
                 <TableCell>{item.tingkat}</TableCell>
-                <TableCell>{(item.tahun_ajaran as any)?.nama || '-'}</TableCell>
+                <TableCell>{item.tahun_ajaran?.nama || '-'}</TableCell>
                 <TableCell><div className="flex gap-1"><Button size="icon" variant="ghost" onClick={() => openEdit(item)}><Pencil className="w-4 h-4" /></Button><Button size="icon" variant="ghost" className="text-destructive" onClick={() => handleDelete(item.id)}><Trash2 className="w-4 h-4" /></Button></div></TableCell>
               </TableRow>
             ))}

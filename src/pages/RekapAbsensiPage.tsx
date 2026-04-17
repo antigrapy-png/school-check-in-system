@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { ClipboardList, Download, FileSpreadsheet } from 'lucide-react';
+import type { Tables } from '@/integrations/supabase/types';
 
 interface RekapSiswa {
   id: string;
@@ -22,7 +23,7 @@ interface RekapSiswa {
 
 const RekapAbsensiPage: React.FC = () => {
   const { role, user, profile } = useAuth();
-  const [kelasList, setKelasList] = useState<any[]>([]);
+  const [kelasList, setKelasList] = useState<Tables<'kelas'>[]>([]);
   const [selectedKelas, setSelectedKelas] = useState('');
   const [rekap, setRekap] = useState<RekapSiswa[]>([]);
   const [loading, setLoading] = useState(false);

@@ -86,11 +86,11 @@ const ImportPage: React.FC = () => {
           const kelasId = row.kelas && kelasList[row.kelas] ? kelasList[row.kelas] : null;
           await supabase.from('profiles').update({ full_name: row.full_name, nis: row.identifier, kelas_id: kelasId }).eq('id', authData.user.id);
         }
-        await supabase.from('user_roles').insert({ user_id: authData.user.id, role: importType as any });
+        await supabase.from('user_roles').insert({ user_id: authData.user.id, role: importType });
 
         updatedRows[i] = { ...row, status: 'success', message: 'Berhasil' };
-      } catch (err: any) {
-        updatedRows[i] = { ...row, status: 'error', message: err.message };
+      } catch (err: unknown) {
+        updatedRows[i] = { ...row, status: 'error', message: err instanceof Error ? err.message : 'Unknown error' };
       }
 
       setProgress(Math.round(((i + 1) / updatedRows.length) * 100));
@@ -112,7 +112,7 @@ const ImportPage: React.FC = () => {
         <div className="flex gap-4 flex-wrap">
           <div>
             <Label>Tipe Import</Label>
-            <Select value={importType} onValueChange={v => { setImportType(v as any); setRows([]); }}>
+            <Select value={importType} onValueChange={v => { setImportType(v as 'guru' | 'siswa'); setRows([]); }}>
               <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="guru">Guru</SelectItem>

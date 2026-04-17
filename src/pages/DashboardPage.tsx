@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { Progress } from '@/components/ui/progress';
+import type { Tables } from '@/integrations/supabase/types';
 
 const StatCard: React.FC<{
   title: string; value: string | number; icon: React.ReactNode; subtitle?: string; gradient?: string;
@@ -28,9 +29,9 @@ const StatCard: React.FC<{
 // Admin Dashboard
 const AdminDashboard: React.FC = () => {
   const [stats, setStats] = useState({ siswa: 0, guru: 0, kelas: 0, kehadiran: '0', izinPending: 0, totalAbsensi: 0 });
-  const [weeklyData, setWeeklyData] = useState<any[]>([]);
-  const [recentLogs, setRecentLogs] = useState<any[]>([]);
-  const [topAlpha, setTopAlpha] = useState<any[]>([]);
+  const [weeklyData, setWeeklyData] = useState<{ name: string; hadir: number; alpha: number; izin: number }[]>([]);
+  const [recentLogs, setRecentLogs] = useState<Tables<'activity_logs'>[]>([]);
+  const [topAlpha, setTopAlpha] = useState<{ name: string; nis: string; count: number }[]>([]);
 
   useEffect(() => {
     const fetchAll = async () => {
@@ -158,7 +159,7 @@ const AdminDashboard: React.FC = () => {
 // Guru Dashboard with wali kelas support
 const GuruDashboard: React.FC = () => {
   const { user, profile } = useAuth();
-  const [jadwalHariIni, setJadwalHariIni] = useState<any[]>([]);
+  const [jadwalHariIni, setJadwalHariIni] = useState<(Tables<'jadwal'> & { mapel?: { nama: string } | null, kelas?: { nama: string } | null })[]>([]);
   const [izinPending, setIzinPending] = useState(0);
   const [waliKelasStats, setWaliKelasStats] = useState<{ kelas: string; hadir: number; total: number } | null>(null);
   const [totalSiswa, setTotalSiswa] = useState(0);
@@ -238,8 +239,8 @@ const GuruDashboard: React.FC = () => {
                 </div>
                 <div className="text-sm font-mono text-primary font-medium w-32">{j.jam_mulai} - {j.jam_selesai}</div>
                 <div className="flex-1">
-                  <p className="font-medium text-foreground">{(j.kelas as any)?.nama}</p>
-                  <p className="text-sm text-muted-foreground">{(j.mapel as any)?.nama}</p>
+                  <p className="font-medium text-foreground">{j.kelas?.nama}</p>
+                  <p className="text-sm text-muted-foreground">{j.mapel?.nama}</p>
                 </div>
               </div>
             ))}
@@ -254,8 +255,8 @@ const GuruDashboard: React.FC = () => {
 const SiswaDashboard: React.FC = () => {
   const { user, profile } = useAuth();
   const [stats, setStats] = useState({ hadir: 0, izin: 0, sakit: 0, alpha: 0 });
-  const [jadwalHariIni, setJadwalHariIni] = useState<any[]>([]);
-  const [recentAbsensi, setRecentAbsensi] = useState<any[]>([]);
+  const [jadwalHariIni, setJadwalHariIni] = useState<(Tables<'jadwal'> & { mapel?: { nama: string } | null, guru?: { full_name: string } | null })[]>([]);
+  const [recentAbsensi, setRecentAbsensi] = useState<Tables<'absensi_harian'>[]>([]);
 
   useEffect(() => {
     if (!user) return;
@@ -337,8 +338,8 @@ const SiswaDashboard: React.FC = () => {
                   </div>
                   <div className="text-xs font-mono text-primary font-medium w-28">{j.jam_mulai} - {j.jam_selesai}</div>
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-foreground">{(j.mapel as any)?.nama}</p>
-                    <p className="text-xs text-muted-foreground">{(j.guru as any)?.full_name}</p>
+                    <p className="text-sm font-medium text-foreground">{j.mapel?.nama}</p>
+                    <p className="text-xs text-muted-foreground">{j.guru?.full_name}</p>
                   </div>
                 </div>
               ))}

@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import type { TablesInsert } from '@/integrations/supabase/types';
 
 export const absensiService = {
   async getHarianByKelas(kelasId: string, limit = 200) {
@@ -9,21 +10,21 @@ export const absensiService = {
       .limit(limit);
   },
 
-  async insertHarian(records: any[]) {
+  async insertHarian(records: TablesInsert<'absensi_harian'>[]) {
     return supabase.from('absensi_harian').upsert(records, { onConflict: 'siswa_id,tanggal,kelas_id' });
   },
 
-  async insertMapel(data: any) {
+  async insertMapel(data: TablesInsert<'absensi_mapel'>) {
     return supabase.from('absensi_mapel').insert(data);
   },
 
-  async insertHarianSingle(data: any) {
+  async insertHarianSingle(data: TablesInsert<'absensi_harian'>) {
     return supabase.from('absensi_harian').insert(data);
   },
 };
 
 export const qrSessionService = {
-  async create(data: any) {
+  async create(data: TablesInsert<'qr_sessions'>) {
     return supabase.from('qr_sessions').insert(data);
   },
 
@@ -45,7 +46,7 @@ export const izinService = {
     return query;
   },
 
-  async create(data: any) {
+  async create(data: TablesInsert<'izin'>) {
     return supabase.from('izin').insert(data);
   },
 

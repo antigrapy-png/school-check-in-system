@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import type { TablesInsert } from '@/integrations/supabase/types';
 
 export const jadwalService = {
   async getByKelas(kelasId: string) {
@@ -20,7 +21,7 @@ export const jadwalService = {
       .or(`kelas_id.eq.${kelasId},guru_id.eq.${guruId}`);
   },
 
-  async create(data: any) {
+  async create(data: TablesInsert<'jadwal'>) {
     return supabase.from('jadwal').insert(data);
   },
 

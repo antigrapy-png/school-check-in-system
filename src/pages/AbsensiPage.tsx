@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { QrCode, ClipboardList, Users } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
+import type { Tables } from '@/integrations/supabase/types';
 
 const statusColors: Record<string, string> = {
   hadir: 'bg-emerald-100 text-emerald-800',
@@ -18,11 +19,11 @@ const statusColors: Record<string, string> = {
 
 const AbsensiPage: React.FC = () => {
   const { user, role } = useAuth();
-  const [kelasList, setKelasList] = useState<any[]>([]);
-  const [mapelList, setMapelList] = useState<any[]>([]);
+  const [kelasList, setKelasList] = useState<Tables<'kelas'>[]>([]);
+  const [mapelList, setMapelList] = useState<Tables<'mapel'>[]>([]);
   const [selectedKelas, setSelectedKelas] = useState('');
   const [selectedMapel, setSelectedMapel] = useState('');
-  const [siswaList, setSiswaList] = useState<any[]>([]);
+  const [siswaList, setSiswaList] = useState<Pick<Tables<'profiles'>, 'id' | 'full_name' | 'nis'>[]>([]);
   const [absensi, setAbsensi] = useState<Record<string, string>>({});
   const [qrData, setQrData] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);

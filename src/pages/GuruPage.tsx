@@ -11,13 +11,14 @@ import SearchInput from '@/components/common/SearchInput';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import PageHeader from '@/components/common/PageHeader';
 import { toast } from 'sonner';
+import type { Tables } from '@/integrations/supabase/types';
 
 const GuruPage: React.FC = () => {
-  const [data, setData] = useState<any[]>([]);
+  const [data, setData] = useState<(Tables<'profiles'> & { kelas?: { nama: string } | null })[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [editing, setEditing] = useState<any>(null);
+  const [editing, setEditing] = useState<Tables<'profiles'> | null>(null);
   const [form, setForm] = useState({ full_name: '', nip: '', password: '' });
 
   const fetchData = async () => {
@@ -75,7 +76,7 @@ const GuruPage: React.FC = () => {
       // Assign guru role
       await supabase.from('user_roles').insert({ 
         user_id: authData.user.id, 
-        role: 'guru' as any 
+        role: 'guru'
       });
 
       toast.success('Guru berhasil ditambahkan');
@@ -93,7 +94,7 @@ const GuruPage: React.FC = () => {
     fetchData();
   };
 
-  const openEdit = (item: any) => {
+  const openEdit = (item: (Tables<'profiles'> & { kelas?: { nama: string } | null })) => {
     setEditing(item);
     setForm({ full_name: item.full_name, nip: item.nip || '', password: '' });
     setDialogOpen(true);
@@ -153,7 +154,7 @@ const GuruPage: React.FC = () => {
                 <TableCell>{i + 1}</TableCell>
                 <TableCell className="font-medium">{item.full_name}</TableCell>
                 <TableCell className="font-mono text-muted-foreground">{item.nip || '-'}</TableCell>
-                <TableCell>{item.is_wali_kelas ? <Badge className="bg-guru/10 text-guru">{(item.kelas as any)?.nama || 'Ya'}</Badge> : '-'}</TableCell>
+                <TableCell>{item.is_wali_kelas ? <Badge className="bg-guru/10 text-guru">{item.kelas?.nama || 'Ya'}</Badge> : '-'}</TableCell>
                 <TableCell><Badge variant="outline" className="text-guru border-guru/30">Aktif</Badge></TableCell>
                 <TableCell>
                   <div className="flex gap-1">

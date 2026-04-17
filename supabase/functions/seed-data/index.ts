@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
     // ========== 1. SEED JADWAL ==========
     const { count: jadwalCount } = await supabase.from("jadwal").select("id", { count: "exact", head: true });
     if ((jadwalCount || 0) === 0) {
-      const jadwalRows: any[] = [];
+      const jadwalRows: Record<string, unknown>[] = [];
       const jamSlots = [
         { ke: 1, mulai: "07:00", selesai: "07:45" },
         { ke: 2, mulai: "07:45", selesai: "08:30" },
@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
     // ========== 2. SEED ABSENSI HARIAN (last 30 days) ==========
     const { count: absCount } = await supabase.from("absensi_harian").select("id", { count: "exact", head: true });
     if ((absCount || 0) === 0) {
-      const absRows: any[] = [];
+      const absRows: Record<string, unknown>[] = [];
       const statuses = ["hadir", "hadir", "hadir", "hadir", "hadir", "hadir", "hadir", "izin", "sakit", "alpha"];
       
       for (let dayOffset = 30; dayOffset >= 1; dayOffset--) {
@@ -128,7 +128,7 @@ Deno.serve(async (req) => {
     // ========== 3. SEED IZIN (some leave requests) ==========
     const { count: izinCount } = await supabase.from("izin").select("id", { count: "exact", head: true });
     if ((izinCount || 0) === 0) {
-      const izinRows: any[] = [];
+      const izinRows: Record<string, unknown>[] = [];
       const tipes = ["sakit", "izin", "sakit", "izin", "sakit"];
       const alasanList = [
         "Demam dan flu", "Acara keluarga", "Kontrol ke dokter", 
@@ -197,7 +197,7 @@ Deno.serve(async (req) => {
     const { count: notifCount } = await supabase.from("notifications").select("id", { count: "exact", head: true });
     if ((notifCount || 0) === 0) {
       const adminId = (await supabase.from("user_roles").select("user_id").eq("role", "admin").single()).data?.user_id;
-      const notifRows: any[] = [];
+      const notifRows: Record<string, unknown>[] = [];
 
       // Broadcast to all siswa
       for (const siswa of siswaList.slice(0, 10)) {
